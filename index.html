@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌤️ Weather App</h1>
+            <p>Get current weather information for any location</p>
+        </div>
+
+        <div class="search-container">
+            <form class="search-form" id="weatherForm">
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="locationInput"
+                    placeholder="Enter city name (e.g., London, New York)"
+                    required
+                >
+                <button type="submit" class="search-btn" id="searchBtn">
+                    Search
+                </button>
+            </form>
+            <div class="error hidden" id="errorMessage"></div>
+        </div>
+
+        <div class="weather-container hidden" id="weatherResults">
+            <!-- Current Weather Card -->
+            <div class="weather-card">
+                <div class="card-header">
+                    <h2 class="card-title">Current Weather</h2>
+                    <div class="weather-icon" id="weatherIcon">🌤️</div>
+                </div>
+                
+                <div class="location-info">
+                    <h3 id="locationName">Location</h3>
+                    <div class="location-details">
+                        <p id="locationDetails">Region, Country</p>
+                        <p id="localTime">Local Time</p>
+                    </div>
+                </div>
+
+                <div class="temperature">
+                    <span class="temp-main" id="tempCelsius">--°C</span>
+                    <span class="temp-alt" id="tempFahrenheit">(--°F)</span>
+                </div>
+
+                <div class="condition">
+                    <div class="condition-main" id="conditionText">Condition</div>
+                    <div class="feels-like" id="feelsLike">Feels like --°C (--°F)</div>
+                </div>
+            </div>
+
+            <!-- Weather Details Card -->
+            <div class="weather-card">
+                <h2 class="card-title">Weather Details</h2>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-icon">💨</div>
+                        <div class="detail-content">
+                            <h4>Wind</h4>
+                            <p id="windInfo">-- km/h --</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">💧</div>
+                        <div class="detail-content">
+                            <h4>Humidity</h4>
+                            <p id="humidity">--%</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">🔽</div>
+                        <div class="detail-content">
+                            <h4>Pressure</h4>
+                            <p id="pressure">-- mb</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">👁️</div>
+                        <div class="detail-content">
+                            <h4>Visibility</h4>
+                            <p id="visibility">-- km</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">☁️</div>
+                        <div class="detail-content">
+                            <h4>Cloud Cover</h4>
+                            <p id="cloudCover">--%</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">☀️</div>
+                        <div class="detail-content">
+                            <h4>UV Index</h4>
+                            <p id="uvIndex">--</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Air Quality Card -->
+            <div class="weather-card full-width" id="airQualityCard">
+                <h2 class="card-title">Air Quality</h2>
+                
+                <div id="aqiBadge" class="aqi-badge">Loading...</div>
+                <p id="aqiIndex" style="color: #666; margin-bottom: 20px;">US EPA Index: --</p>
+                
+                <div class="aqi-details">
+                    <div class="aqi-item">
+                        <h4>CO</h4>
+                        <p id="co">-- μg/m³</p>
+                    </div>
+                    <div class="aqi-item">
+                        <h4>NO₂</h4>
+                        <p id="no2">-- μg/m³</p>
+                    </div>
+                    <div class="aqi-item">
+                        <h4>O₃</h4>
+                        <p id="o3">-- μg/m³</p>
+                    </div>
+                    <div class="aqi-item">
+                        <h4>SO₂</h4>
+                        <p id="so2">-- μg/m³</p>
+                    </div>
+                    <div class="aqi-item">
+                        <h4>PM2.5</h4>
+                        <p id="pm25">-- μg/m³</p>
+                    </div>
+                    <div class="aqi-item">
+                        <h4>PM10</h4>
+                        <p id="pm10">-- μg/m³</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="script.js"></script>
+</html>
