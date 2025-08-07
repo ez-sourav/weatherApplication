@@ -1,6 +1,6 @@
 
         const API_KEY = '6e455e289382463e97c134407250108';
-        const API_URL = 'http://api.weatherapi.com/v1/current.json';
+        const API_URL = 'https://api.weatherapi.com/v1/current.json';
 
         // DOM Elements
         const form = document.getElementById('weatherForm');
@@ -184,4 +184,5 @@
         // Initialize with default location
         window.addEventListener('load', () => {
             locationInput.value = 'London';
+
         });
